@@ -26,7 +26,7 @@ jobs:
         with:
           cache-directories: ~/.vcpkg
       - name: Install cargo-vcpkg
-        run: cargo install cargo-vcpkg
+        run: cargo clean install cargo-vcpkg
       - name: Install extra build dependencies (Linux only)
         if: runner.os == 'Linux'
         run: |
