@@ -9,11 +9,11 @@ edition = "2024"
 [dependencies]
 maplit = "1.0.2"
 enum-map = "3.1.0"
-log = "0.4.30"
-env_logger = "0.11.10"
+log = "0.4.35"
+env_logger = "0.11.12"
 
 [dependencies.sdl2]
-version = "0.38.0"
+version = "0.39.0"
 default-features = false
 features = ["mixer", "static-link", "use-vcpkg"]
 
