@@ -18,20 +18,22 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@nightly
       - uses: Swatinem/rust-cache@v2
         with:
           cache-directories: ~/.vcpkg
+      - name: Cargo clean
+        run: cargo clean
       - name: Install cargo-vcpkg
         run: cargo install cargo-vcpkg
       - name: Install extra build dependencies (Linux only)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y autoconf automake libtool pkg-config libltdl-dev
+          sudo apt-get install -y autoconf autoconf-archive automake libtool pkg-config libltdl-dev
       - name: Install dependencies
         run: cargo vcpkg -v build
       - name: Build project
